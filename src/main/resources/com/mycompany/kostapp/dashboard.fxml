@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import java.util.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.mycompany.kostapp.controller.DashboardController"
+            style="-fx-background-color: #fdf2f8;">
+    
+    <top>
+        <HBox alignment="CENTER_LEFT"
+              spacing="20"
+              minHeight="80"
+              style="-fx-background-color: linear-gradient(to right, #f953c6, #f9d423);">
+
+            <padding>
+                <Insets top="20" right="40" bottom="20" left="40"/>
+            </padding>
+
+            <Label text="Kost Mawar Indah"
+                   style="-fx-text-fill: white; -fx-font-size: 26px; -fx-font-weight: bold;"/>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <Button text="Login"
+                    onAction="#handleLogin"
+                    style="-fx-background-color: #ffffff; 
+                           -fx-text-fill: black;
+                           -fx-background-radius: 10;
+                           -fx-font-size: 14px;
+                           -fx-font-weight: bold;
+                           -fx-padding: 8 20;
+                           -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 20, 0, 0, 5);"/>
+        </HBox>
+    </top>
+    
+    <center>
+        <ScrollPane fitToWidth="true" style="-fx-background-color: transparent;">
+            <VBox spacing="30">
+                <padding>
+                    <Insets top="30" right="40" bottom="30" left="40"/>
+                </padding>
+
+                <!-- HERO SECTION -->
+                <VBox spacing="10"
+                      style="-fx-background-color: linear-gradient(to right, #4faafd, #3a455e);
+                             -fx-background-radius: 20;
+                             -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 20, 0, 0, 5);
+                             -fx-max-width: 1200;">
+                    <padding>
+                        <Insets top="40" right="40" bottom="40" left="40"/>
+                    </padding>
+
+                    <Label text="Selamat Datang di Kost Mawar Indah"
+                           style="-fx-text-fill: white; -fx-font-size: 32px; -fx-font-weight: bold;"/>
+
+                    <Label text="Tempat tinggal nyaman dengan fasilitas lengkap di pusat kota"
+                           style="-fx-text-fill: white; -fx-font-size: 18px;"/>
+                </VBox>
+
+                <!-- TITLE -->
+                <Label text="Kamar Tersedia"
+                       style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-padding: 0 0 0 20;"/>
+
+                <!-- GRID KAMAR -->
+                <GridPane fx:id="roomsGrid" hgap="20" vgap="20" />
+
+                <!-- FACILITIES SECTION -->
+                <VBox styleClass="card-white" spacing="25">
+                    <padding>
+                        <Insets top="35" right="35" bottom="35" left="35"/>
+                    </padding>
+
+                    <Label text="Fasilitas Umum" styleClass="section-title">
+                        <font>
+                            <Font name="System Bold" size="26"/>
+                        </font>
+                    </Label>
+                    
+                    <GridPane hgap="40" vgap="25" alignment="CENTER">
+                        <VBox alignment="CENTER" spacing="12" GridPane.columnIndex="0">
+                            <Label text="🅿️" style="-fx-font-size: 48px;"/>
+                            <Label text="Parkir Luas" styleClass="text-bold">
+                                <font>
+                                    <Font size="14"/>
+                                </font>
+                            </Label>
+                        </VBox>
+                        <VBox alignment="CENTER" spacing="12" GridPane.columnIndex="1">
+
+                </VBox> <!-- penutup facilities -->
+            </VBox> <!-- penutup konten scroll -->
+        </ScrollPane>
+    </center>
+</BorderPane>

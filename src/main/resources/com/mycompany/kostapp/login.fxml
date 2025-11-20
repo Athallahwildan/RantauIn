@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import java.util.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.image.ImageView?>
+
+<StackPane xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.mycompany.kostapp.controller.LoginController"
+           prefWidth="1000" prefHeight="700"
+           style="-fx-background-color: linear-gradient(from 0% 0% to 100% 0%, #ffffff 0%, #f4f7fb 50%, #ffffff 100%);">
+
+    <!-- Center container -->
+    <AnchorPane prefWidth="560" prefHeight="540">
+        <!-- Card -->
+        <VBox alignment="TOP_CENTER" spacing="18"
+              layoutX="20" layoutY="20"
+              prefWidth="520" prefHeight="500"
+              style="-fx-background-color: rgba(255,255,255,0.94);
+                     -fx-border-color: rgba(58,69,94,0.12);
+                     -fx-border-radius: 10;
+                     -fx-background-radius: 10;
+                     -fx-effect: dropshadow(gaussian, rgba(58,69,94,0.06), 12, 0.0, 0, 6);
+                     -fx-padding: 28;">
+            <Region prefHeight="6"/>
+
+            <!-- Logo -->
+            <ImageView fx:id="logoImage"
+                       fitWidth="72" fitHeight="72"
+                       pickOnBounds="true" preserveRatio="true"
+                       style="-fx-opacity: 0.98;" />
+
+            <!-- Title -->
+            <Label text="Login"
+                   style="-fx-font-size: 20px;
+                          -fx-text-fill: #3A455E;
+                          -fx-font-weight: 600;" />
+
+            <!-- Inputs container -->
+            <VBox spacing="12" alignment="CENTER" prefWidth="420">
+                <TextField fx:id="usernameField" promptText="Username"
+                           prefWidth="420" prefHeight="44"
+                           style="-fx-background-radius: 8; -fx-border-radius: 8;
+                                  -fx-border-color: rgba(58,69,94,0.12);
+                                  -fx-padding: 10 12 10 12;
+                                  -fx-font-size: 14px;" />
+
+                <PasswordField fx:id="passwordField" promptText="Password"
+                               prefWidth="420" prefHeight="44"
+                               style="-fx-background-radius: 8; -fx-border-radius: 8;
+                                      -fx-border-color: rgba(58,69,94,0.12);
+                                      -fx-padding: 10 12 10 12;
+                                      -fx-font-size: 14px;" />
+
+                <!-- Primary button -->
+                <Button fx:id="loginButton" text="Masuk"
+                        onAction="#handleLogin"
+                        prefWidth="320" prefHeight="44"
+                        style="-fx-background-radius: 10;
+                               -fx-background-insets: 0;
+                               -fx-font-weight: 600;
+                               -fx-text-fill: white;
+                               -fx-background-color: linear-gradient(#4FAAFD, #2FA0F8);
+                               -fx-effect: dropshadow(gaussian, rgba(79,170,253,0.36), 6, 0.0, 0, 2);
+                               -fx-cursor: hand;" />
+
+                <!-- Secondary ghost button -->
+                <Button fx:id="exitButton" text="Keluar"
+                        onAction="#handleExit"
+                        prefWidth="320" prefHeight="44"
+                        style="-fx-background-radius: 10;
+                               -fx-border-color: rgba(58,69,94,0.18);
+                               -fx-border-radius: 10;
+                               -fx-text-fill: #3A455E;
+                               -fx-background-color: transparent;
+                               -fx-cursor: hand;" />
+            </VBox>
+
+            <Region VBox.vgrow="ALWAYS"/>
+        </VBox>
+    </AnchorPane>
+
+    <!-- Optional subtle watermark / accent on left (pure FXML) -->
+    <Pane pickOnBounds="false" mouseTransparent="true">
+        <Region layoutX="40" layoutY="120" prefWidth="160" prefHeight="420"
+                style="-fx-background-color: transparent;
+                       -fx-border-radius: 8;
+                       -fx-background-radius: 8;" />
+    </Pane>
+
+</StackPane>
